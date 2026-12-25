@@ -1,0 +1,51 @@
+---
+id: quickstart
+title: "クイックスタート"
+slug: /hairmotion-manager/quickstart/
+sidebar_label: "クイックスタート"
+description: "最初の髪揺れ調整を、操作の流れに沿って進めてみましょう。"
+---
+
+import Link from '@docusaurus/Link';
+import {Checklist, CopyReport} from '@site/src/components/ManualControls';
+
+<p className="manual-lead">最初の髪揺れ調整を、操作の流れに沿って進めてみましょう。</p>
+
+## 準備する {#prepare}
+
+<p>シーンを保存し、可能なら複製してください。アバターと髪型をHierarchyに配置して、Tools › HairMotion Managerを開きます。ツールはEditモードで操作します。</p>
+
+
+## 髪だけを登録して選ぶ {#step1}
+
+
+<figure className="manual-figure"><div className="ui-example"><div className="ui-top">HairMotion Manager <span>v0.94</span></div><div className="ui-tabs"><span className="selected">髪の登録</span><span>揺れ調整</span><span>貫通対策</span><span>その他</span></div><div className="ui-content"><div className="ui-label">アバターを登録</div><div className="drag-drop"><span>Hierarchyのアバター</span><span className="diagram-arrow">↓</span><strong>ドラッグ＆ドロップ</strong></div><div className="ui-label">② 調整する髪を選ぶ</div><div className="ui-checkbox checked">前髪</div><div className="ui-checkbox checked">後ろ髪</div><div className="ui-checkbox">ケモ耳</div><div className="ui-checkbox excluded">髪以外（変更対象外）</div></div></div><figcaption>操作イメージ（実際のUnity画面を簡略化した図解）：登録したアバターの中から、変更したい髪にだけチェックします。</figcaption></figure>
+<p>髪の分類が違っていたら「髪以外も表示」で対象を探し、部位分類を変更してください。詳しくは<Link to="/hairmotion-manager/register/">髪の登録</Link>へ。</p>
+
+
+## 好きな揺れ方を選び、適用する {#step2}
+
+
+<figure className="manual-figure"><div className="ui-example"><div className="ui-top">HairMotion Manager <span>v0.94</span></div><div className="ui-tabs"><span>髪の登録</span><span className="selected">揺れ調整</span><span>貫通対策</span><span>その他</span></div><div className="ui-content"><div className="ui-label">調整する髪</div><div className="ui-field">すべての髪 <span>▾</span></div><div className="ui-label lavender">通常の揺れ方</div><div className="ui-preset"><span className="selected">ふわふわ</span><span>さらさら</span><span>しっかり</span></div><div className="ui-field">細かい数値を調整する</div><div className="ui-primary">すべての髪に適用する</div></div></div><figcaption>操作イメージ（実際のUnity画面を簡略化した図解）：青色のプリセットを選んだ後、ミント色の適用ボタンで反映します。選択範囲により適用ボタン名は変わります。</figcaption></figure>
+<p>確認画面では対象アバター名と件数を確認してください。成功時に完了ポップアップが表示されます。プリセットの詳細は<Link to="/hairmotion-manager/presets/">プリセット一覧</Link>をご覧ください。</p>
+
+
+## Playモードで動きを確認する {#step3}
+
+
+<div className="mini-flow"><div><strong>Editモード</strong><small>好みの揺れ方を設定・適用</small></div><span>›</span><div><strong>Playモード</strong><small>髪の揺れを確認</small></div><span>›</span><div><strong>Editモード</strong><small>必要なら再調整・保存</small></div></div>
+<p>Playモードでは設定の編集が停止します。動きが気になるときはPlayを終了し、値を少しずつ調整して試してください。必要であれば<Link to="/hairmotion-manager/collider/">貫通対策</Link>も行います。</p>
+
+
+## ボタンの色の見分け方 {#colors}
+
+<div className="color-key"><div><span className="blue-swatch"></span><strong>青</strong><small>選択中のタブ・プリセット、登録操作</small></div><div><span className="mint-swatch"></span><strong>ミント・緑</strong><small>揺れ方の適用、コライダーの作成・登録</small></div><div><span className="peach-swatch"></span><strong>オレンジ</strong><small>登録・コライダーの初期化、削除など</small></div><div><span className="lavender-swatch"></span><strong>ラベンダー</strong><small>揺れ調整の見出しや詳細設定</small></div></div>
+
+## こんなときは {#cases}
+
+<div className="quick-grid"><Link className="action-card" to="/hairmotion-manager/motion/#individual"><strong>前髪だけ揺れを変えたい</strong><small>個別登録とボーン単位の調整</small></Link><Link className="action-card" to="/hairmotion-manager/motion/#copy"><strong>髪キメラの揺れ方を揃えたい</strong><small>基準となる髪から数値とカーブをコピー</small></Link><Link className="action-card" to="/hairmotion-manager/presets/#ears"><strong>ケモ耳をぷるぷるさせたい</strong><small>ケモ耳用プリセットと対象の選択</small></Link><Link className="action-card" to="/hairmotion-manager/collider/#prepreview"><strong>髪が体に入ってしまう</strong><small>コライダーを作る前にSceneで確認</small></Link><Link className="action-card" to="/hairmotion-manager/backup/#restore"><strong>変更前に戻したい</strong><small>揺れ・コライダー・登録の初期化の違い</small></Link><Link className="action-card" to="/hairmotion-manager/faq/"><strong>ツールがうまく動かない</strong><small>検出・適用・アップロードなどの対処</small></Link></div>
+
+
+## 作業完了チェック {#done}
+
+<p>確認済みの項目にチェックを入れてください。チェックはこのブラウザに保存されます。</p><Checklist items={[["hair", "変更したかった髪だけに設定が反映されている"], ["play", "Playモードで髪の揺れや貫通を確認した"], ["scene", "Playモードを終了してシーンを保存した"], ["backup", "必要に応じてJSONバックアップを保存した"], ["sdk", "VRChat SDK Builderでエラーや負荷を確認した"]]} />

@@ -1,0 +1,42 @@
+---
+id: motion
+title: "揺れ調整"
+slug: /hairmotion-manager/motion/
+sidebar_label: "揺れ調整"
+description: "プリセットを選ぶだけの簡単調整から、髪型ごと・ボーンごとの細かな調整まで行えます。"
+---
+
+import Link from '@docusaurus/Link';
+
+<p className="manual-lead">プリセットを選ぶだけの簡単調整から、髪型ごと・ボーンごとの細かな調整まで行えます。</p>
+
+## プリセットで調整する {#apply}
+
+<ol className="step-list"><li><strong>「揺れ調整」タブを開く</strong>登録済みの対象にチェックが入っていることを確認します。</li><li><strong>「調整する髪」を選ぶ</strong>まとめて調整するなら「すべての髪」、髪型ごとに調整するなら登録した髪の名前を選びます。</li><li><strong>揺れ方を選ぶ</strong><Link to="/hairmotion-manager/presets/">プリセット一覧</Link>から好みの揺れ方を選択します。選択中のボタンは青色になります。</li><li><strong>適用する</strong>ミント色の適用ボタンを押し、確認ダイアログで対象と件数を確認して「適用」を選択します。</li><li><strong>確認して保存</strong>「適用完了！」が表示されたらシーンを保存し、Playモードなどで動きを確認します。</li></ol>
+<div className="table-wrap"><table><thead><tr><th>適用ボタン</th><th>変更する範囲</th></tr></thead><tbody><tr><td>すべての髪に適用する</td><td>対象となる全髪を選択済みの場合。</td></tr><tr><td>チェックした髪に適用する</td><td>対象の一部だけチェックしている場合。</td></tr><tr><td>この髪だけに適用する</td><td>個別登録した髪型を選択し、その対象をすべてチェックしている場合。</td></tr><tr><td>チェックしたケモ耳に適用する</td><td>「ぷるぷる」選択時のチェック済みケモ耳。</td></tr></tbody></table></div>
+<div className="callout"><strong>適用結果について</strong><p>全件適用できた場合は「適用完了！」、一部だけ適用できた場合は「一部適用完了」と件数が表示されます。未適用の対象はRoot TransformやSDKの設定項目・参照を確認してください。キャンセルや失敗時は成功通知は出ません。タブ上部の「直前の揺れ方適用結果」も確認できます。</p></div>
+
+
+## 一括・髪型別・ボーン別の使い分け {#scope}
+
+<div className="scope-list"><div><span className="scope-icon"><i></i><i></i><i></i></span><div><strong>一括</strong><small>登録済みのチェック対象をまとめて変更。</small></div></div><div><span className="scope-icon single"><i></i><i></i><i></i></span><div><strong>髪型ごと</strong><small>「調整する髪」から個別登録した髪を選ぶ。</small></div></div><div><span className="scope-icon bone"><i></i><i></i><i></i></span><div><strong>ボーンごと</strong><small>「個別設定」から特定のボーンだけに適用。</small></div></div></div>
+
+## ボーンごとの個別設定 {#individual}
+
+<ol className="step-list"><li><strong>「ボーンごとの個別設定」を開く</strong>対象のボーンをチェックします。</li><li><strong>「個別設定」を開く</strong>プリセットや数値をそのボーン向けに調整します。</li><li><strong>「このボーンだけに適用する」</strong>選んだボーンだけへ反映します。</li></ol><div className="callout warn"><strong>一括・個別の優先順位</strong><p>一括適用すると、今回表示している揺れ設定が、対象ボーンの以前の個別設定より優先されます。個別に調整したボーンを残したい場合はチェックを外してから一括適用してください。</p></div>
+
+
+## 細かい数値を調整する {#values}
+
+<p>プリセットの下の「細かい数値を調整する」を展開します。数値は0～1の範囲です。少しずつ変えて、動きを比較してください。</p><div className="table-wrap"><table><thead><tr><th>設定</th><th>内容・調整の目安</th></tr></thead><tbody><tr><td>戻る力（Pull）</td><td>PhysBoneが元の位置に戻ろうとする強さ。</td></tr><tr><td>揺れの余韻（Spring / Momentum）</td><td>弾力・揺れの余韻。PBの統合方式によって使われる項目が異なります。</td></tr><tr><td>硬さ（Stiffness）</td><td>値を上げると形を保ちやすい傾向。</td></tr><tr><td>減衰（Damping）</td><td>Dynamic Bone向け。揺れのおさまりやすさ。</td></tr><tr><td>重力（Gravity）</td><td>髪が下に落ちる強さ。</td></tr><tr><td>元の髪型を保つ力（Gravity Falloff）</td><td>値を上げると元の姿勢で重力の影響が弱くなる。</td></tr><tr><td>体の動きによる揺れを抑える（Immobile / Inert）</td><td>体の移動による揺れの抑制。</td></tr></tbody></table></div>
+<p>重力系・毛先やわらか・ケモ耳用では、根元と先端の挙動を変えるカーブの設定が表示される場合があります。髪が落ちにくいときは重力を少し上げ、硬さを下げてみましょう。可動域や元のカーブでも挙動は変わります。</p>
+
+
+## 別の髪の揺れ方に合わせる {#copy}
+
+<ol className="step-list"><li><strong>「別の髪の揺れ方に合わせる」を開く</strong>基準にしたい髪のボーンを選択します。</li><li><strong>コピーする設定を選ぶ</strong>「元のPrefabの設定（ショップ初期値）」または「現在のHierarchyの設定」を選びます。</li><li><strong>「基準の揺れ方をコピーして適用」</strong>対象数を確認して適用します。数値とカーブだけをコピーします。適用後は完了ポップアップで結果を確認します。</li></ol><p>基準ボーン・個別登録済みの基準髪・無効のボーン・ケモ耳・異なる種類の揺れコンポーネントは対象外です。基準髪が個別登録されていない場合は、その髪のほかのボーンのチェックも外してください。Prefab参照が失われている場合は「現在のHierarchyの設定」を使えます。</p>
+
+
+## 動きの確認と注意点 {#preview}
+
+<p>プリセットを選んだり設定を変えたりするだけでは髪に反映されません。必ず適用してからPlayモード等で確認し、再調整するときはPlayモードを終了してください。揺れ調整でコライダーや可動域は変更しません。貫通に悩んでいる場合は<Link to="/hairmotion-manager/collider/">貫通対策</Link>へ進んでください。</p>

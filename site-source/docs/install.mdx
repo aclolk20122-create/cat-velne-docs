@@ -1,0 +1,26 @@
+---
+id: install
+title: "導入方法"
+slug: /hairmotion-manager/install/
+sidebar_label: "導入方法"
+description: "UnityプロジェクトにHairMotion Managerを追加し、ツールを起動するまでの手順です。"
+---
+
+import Link from '@docusaurus/Link';
+
+<p className="manual-lead">UnityプロジェクトにHairMotion Managerを追加し、ツールを起動するまでの手順です。</p>
+
+## 事前準備 {#before}
+
+<ul><li>Unity 2022.3系のVRChatアバタープロジェクト</li><li>調整したいアバターと髪型アセット</li><li>HairMotion Manager v0.94の配布データ</li></ul><p>VRChat SDK、アバター、髪型はツールには含まれません。それぞれ別途用意してください。</p>
+<div className="callout warn"><strong>旧バージョンから更新する場合</strong><p>プロジェクトをバックアップしてから、旧版のHairMotion Managerのスクリプトを取り除き、新版を入れてください。同名クラスの古い .cs ファイルと新版を同時に置かないでください。既にシーンに適用した髪の設定は、ツールの削除や更新だけでは元に戻りません。</p></div>
+
+
+## インポート手順 {#install}
+
+<ol className="step-list"><li><strong>ダウンロードデータを展開する</strong>ZIP形式の場合は展開します。</li><li><strong>UnityのAssetsへ配置する</strong>展開したZIPの <code>Assets/cat-velne/HairMotionManager/Editor/HairMotionManager.cs</code> を、Unityプロジェクトの同じ場所へ配置します。プロジェクトのAssetsの中に、さらにAssetsフォルダを作らないようにしてください。単体の .cs を使用する場合も必ずAssets内のEditorフォルダに置きます。</li><li><strong>コンパイルを待つ</strong>Unityに戻り、Consoleに赤いコンパイルエラーがないことを確認します。</li><li><strong>ツールを起動する</strong>Unity上部のメニューから <code>Tools &gt; HairMotion Manager</code> を選択し、ウィンドウ上部に v0.94 と表示されることを確認します。</li></ol>
+<figure className="manual-figure"><div className="diagram-pad"><div className="file-tree"><strong>Unityプロジェクト</strong><div className="tree-branch">Assets<div className="tree-branch">cat-velne<div className="tree-branch">HairMotionManager<div className="tree-branch"><span className="folder-label">Editor</span><div className="tree-file">HairMotionManager.cs</div></div></div></div></div></div><div className="diagram-note"><strong>Editorフォルダが重要</strong><p>ツールはUnity Editor専用です。旧版と新版のファイルを重複させないようにしてください。</p><div className="path-chip">Tools <span>›</span> HairMotion Manager</div></div></div><figcaption>配布ZIPのファイル構成と起動メニュー（図解）</figcaption></figure>
+
+## 起動後 {#next}
+
+<p>ウィンドウ上部で「日本語」「English」「한국어」を切り替えられます。四つのタブのうち最初の「髪の登録」を開いて、<Link to="/hairmotion-manager/register/">髪の登録</Link>へ進んでください。</p><div className="callout"><strong>メニューが見つからないとき</strong><p>Editorフォルダ内にスクリプトがあるか、旧版と重複していないか、Consoleにコンパイルエラーがないか確認してください。</p></div>

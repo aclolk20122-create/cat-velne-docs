@@ -1,0 +1,47 @@
+---
+id: collider
+title: "コライダー・貫通対策"
+slug: /hairmotion-manager/collider/
+sidebar_label: "コライダー・貫通対策"
+description: "髪が顔や身体に入り込む現象を軽減する当たり判定を、作成前に確認・調整できます。"
+---
+
+import Link from '@docusaurus/Link';
+
+<p className="manual-lead">髪が顔や身体に入り込む現象を軽減する当たり判定を、作成前に確認・調整できます。</p>
+
+## コライダーを作成・登録する {#create}
+
+<ol className="step-list"><li><strong>「貫通対策」タブを開く</strong>「対象アバター」にHierarchyのVRC Avatar Descriptorが付いたアバター本体を指定します。その配下の髪を指定しても対象アバターを解決できる場合があります。</li><li><strong>対象の髪を確認する</strong>「髪の登録」で、このアバターの髪PhysBoneだけをチェックします。ケモ耳はコライダー登録対象外です。</li><li><strong>「作成する体の部位」を選ぶ</strong>頭・首・胸・胸上部・肩まわり・腰、左右の二の腕・前腕・太ももから必要な部位を選択します。</li><li><strong>Sceneの仮表示を確認する</strong>「Sceneにコライダーを表示する」を有効にし、作成する部位の水色の枠を確認します。必要なら大きさや位置を調整します。</li><li><strong>「コライダーを作成・登録する」</strong>確認画面の使用数と衝突判定数（概算）を確認して作成します。作成中は進捗が表示されます。キャンセルした場合は作成されません。</li><li><strong>完了結果をチェックする</strong>新規作成数・作成済みの使用数・髪への新規登録などを確認してシーンを保存します。必要に応じてConsoleで各処理の時間を確認できます。</li></ol>
+<div className="callout"><strong>髪側の当たり判定</strong><p>「髪側の当たり判定も変更する」を有効にすると「髪側の半径（Radius）」を変更できます。元の半径を維持するならチェックを外したままにしてください。体側コライダーの太さとは別の設定です。</p></div>
+<figure className="manual-figure"><div className="compare-visual"><div><span className="diagram-pill">作成前</span><div className="diagram-state"><span className="capsule-draft"></span></div><strong>仮表示のみ</strong><p>水色の枠を調整しても、Hierarchyや髪の設定は変わりません。</p></div><span className="compare-arrow">›</span><div><span className="diagram-pill created">作成後</span><div className="diagram-state"><span className="capsule-created"></span><span className="connected-bone"></span></div><strong>作成・登録済み</strong><p>専用コライダーが作成され、選択した髪PhysBoneに登録されます。</p></div></div><figcaption>作成前と作成後の違い（概念図）</figcaption></figure>
+
+## 作成前のコライダー調整 {#prepreview}
+
+<p>水色の枠はまだ作成していないコライダーの仮表示です。ここで調整してもアバターやHierarchyには変更が加わりません。</p>
+<div className="scene-guide"><div className="preview-sketch"><div className="mock-capsule"><span className="mock-point"></span></div><span>作成前の仮表示（イメージ）</span></div><div><strong>Sceneで確認しながら調整</strong><p>「作成前のコライダー調整」を開き、「調整する部位」を選択します。太さ（Radius）、長さ（Height）、位置、向きを入力するか、Unity標準ツールを切り替えてSceneのハンドルを操作します。</p></div></div>
+<div className="key-guide"><div><kbd>W</kbd><strong>位置</strong><small>移動ハンドル</small></div><div><kbd>E</kbd><strong>向き</strong><small>回転ハンドル</small></div><div><kbd>R</kbd><strong>太さ・長さ</strong><small>サイズ調整ハンドル</small></div></div>
+<p>仮表示の編集はUnityのUndo / Redoに対応します。「仮表示を初期値に戻す」で選択中の部位の太さ・長さ・位置・向きを初期値へ戻せます。実際に作るには「コライダーを作成・登録する」を押します。</p><div className="callout warn"><strong>仮表示は一時的な設定です</strong><p>数値を確定してからUndo／Redoを使えます。作成・対象変更・ウィンドウ終了時には仮表示のUndo履歴が破棄されます。仮表示の設定はウィンドウの再生成やUnity再起動後には保持されません。</p></div>
+
+
+## 作成後のコライダー調整 {#adjust}
+
+<p>「② コライダーの調整」を開くと、このツールで管理している作成済みコライダーを選んで調整できます。表示を有効にして貫通対策タブを開いている間、他の管理対象の枠もSceneで確認できます。</p><div className="table-wrap"><table><thead><tr><th>調整項目</th><th>内容</th></tr></thead><tbody><tr><td>太さ（半径）</td><td>当たり判定の横方向の大きさ。</td></tr><tr><td>長さ（全長）</td><td>カプセル形状の全長。球形では表示されません。</td></tr><tr><td>高さ（上下の位置）</td><td>アバターの上下方向に移動。</td></tr><tr><td>詳細設定（位置・向き）</td><td>Position、Rotationを調整する。</td></tr><tr><td>大きさを初期値に戻す</td><td>選択中のコライダーの太さ・長さを初期値へ戻す。</td></tr></tbody></table></div>
+<p>作成済みのコライダーは「太さ・長さ」「高さ」「位置」「向き」の操作欄でSceneハンドルを変更できます。作成前の調整欄が開いていると仮表示側が優先されるため、作成済みを操作するときは上の「作成前のコライダー調整」を閉じてください。入力中にもSceneへ反映されます。別タブ・Playモード・ウィンドウを閉じた場合は仮表示と編集ハンドルが非表示になります。</p>
+<div className="callout"><strong>太さ・長さ・高さの違い</strong><p>太さは半径、長さはカプセルの全長、高さは上下の位置です。サイズを変えても髪のボーンやメッシュそのものは編集しません。長さは太さに応じた範囲内に制限されます。</p></div>
+
+
+## 一括調整・再登録・削除 {#manage}
+
+<ul><li>既に作成した専用コライダーは再利用され、再登録しても調整済みの大きさ・位置は維持されます。</li><li>部位のチェックを外すだけでは既存のコライダーや髪の登録は削除されません。</li><li>「コライダーの管理（一括調整・削除）」では、すべての専用コライダーの大きさを現在の50～150%に変更できます。</li><li>「未使用のコライダーを削除する」では、使用中・初期化用のコライダーを残し、使われていない専用コライダーのコンポーネントを削除します。</li><li>範囲外の大きさが検出された場合の「異常な大きさだけ修復する」は太さ・長さのみを初期値へ戻します。</li></ul>
+
+
+## コライダーだけ初期化（v0.94） {#reset}
+
+<p>「コライダーだけ初期化」は、そのアバターに対して同じUnityセッション内で行ったコライダー登録・サイズ・位置・髪側の当たり判定などの記録を戻します。揺れ方・可動域は変更しません。</p><p>v0.94では、作成した専用コライダーのうち使用されていないものに加え、以前のバージョンで残った空の専用オブジェクトも、安全に削除できる場合だけ整理します。子オブジェクト・別のコンポーネント・外部参照があるものやPrefab由来の削除できないものは保護されます。初期化完了の件数を確認し、必要であればCtrl+Zでシーンの変更を取り消してください。ただし、消去されたツールの初期化履歴はUnityのUndoでは復元されません。v0.64以前の作成履歴には対応していません。手動変更した値も初回の記録値に戻る場合があります。</p>
+<div className="callout warn"><strong>貫通を完全に防ぐ機能ではありません</strong><p>アバターの体型・髪型・ボーン構造に合うように調整してください。大量のコライダーを追加すると負荷が増える場合があります。確認画面の概算はSDKの正式なパフォーマンス判定ではありません。必要な部位だけを使い、アップロード前にSDK側でも確認してください。</p></div>
+
+
+## さらに貫通を抑えたい場合 {#next}
+
+<p>必要に応じて<Link to="/hairmotion-manager/limits/">髪の可動域やつかむ・固定</Link>も調整できます。</p>

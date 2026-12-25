@@ -1,0 +1,31 @@
+---
+id: register
+title: "髪の登録"
+slug: /hairmotion-manager/register/
+sidebar_label: "髪の登録"
+description: "アバター全体から髪を検出する方法と、髪型ごとに登録する方法があります。"
+---
+
+import Link from '@docusaurus/Link';
+
+<p className="manual-lead">アバター全体から髪を検出する方法と、髪型ごとに登録する方法があります。</p>
+
+## アバターからまとめて登録 {#avatar}
+
+<ol className="step-list"><li><strong>「髪の登録」タブを開く</strong>Hierarchyに対象アバターを用意します。</li><li><strong>アバターを登録</strong>Hierarchy上のアバターを「アバターを登録」の枠へドラッグ＆ドロップします。</li><li><strong>検出結果を確認</strong>「② 調整する髪を選ぶ」の一覧で髪・ケモ耳の分類を確認し、調整したいボーンにチェックを入れます。</li></ol>
+
+
+## 髪型ごとに登録する {#hair}
+
+<p>前髪・横髪・後ろ髪など複数の髪型を別々に調整する場合は、Hierarchy上の髪の親オブジェクトを「髪オブジェクト」の欄に指定してください。「＋ 髪オブジェクトを追加」で行を増やせます。</p><p>Project内のPrefabアセットではなく、Hierarchy上のオブジェクトを登録します。EditorOnlyに属するオブジェクトは登録できません。</p>
+
+
+## 変更対象を選ぶ {#selection}
+
+<p>一覧はタブ全体をスクロールして確認できます。各部位の折りたたみを開くと、対応するボーンが表示されます。</p><div className="table-wrap"><table><thead><tr><th>ボタン・項目</th><th>内容</th></tr></thead><tbody><tr><td>すべて選択（髪・耳）</td><td>有効な髪・ケモ耳を全選択。</td></tr><tr><td>すべて解除</td><td>チェックをすべて外す。</td></tr><tr><td>まとめて選ぶ／選択を外す</td><td>前髪・横髪など部位単位の選択。</td></tr><tr><td>髪を探し直す</td><td>Hierarchyを再検出する。髪の追加・削除後に使用。</td></tr><tr><td>髪以外も表示</td><td>変更対象外のコンポーネントも確認できる。分類が誤っている髪は部位を変更できる。</td></tr><tr><td>場所を見る</td><td>該当コンポーネントの設定場所をHierarchyで選択する。</td></tr><tr><td>自動判定に戻す</td><td>手動変更した部位分類を自動判定へ戻す。</td></tr></tbody></table></div>
+<div className="callout warn"><strong>自動分類について</strong><p>髪・ケモ耳の分類は名前などからの推定です。適用前に必ず対象を確認してください。アバター登録時はケモ耳が初期状態で未選択です。無効のPBは一括選択の対象外です。</p></div>
+
+
+## 登録を外す・初期化 {#clear}
+
+<p>登録したアバターや髪オブジェクトの横の「×」で登録を外せます。「登録を初期化」は登録・選択を解除する機能で、適用した髪の揺れ方や作成済みコライダーは変更しません。適用済みの状態を戻す場合は<Link to="/hairmotion-manager/backup/#restore">元の設定に戻す</Link>を参照してください。</p>

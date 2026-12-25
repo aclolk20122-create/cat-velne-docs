@@ -1,0 +1,34 @@
+---
+id: intro
+title: "HairMotion Manager"
+slug: /hairmotion-manager/
+sidebar_label: "はじめに"
+description: "髪の揺れ方を、思い描いた通りに。PhysBoneの一括調整・個別調整をサポートする、VRChat向けのUnityエディター拡張です。"
+---
+
+import Link from '@docusaurus/Link';
+
+<p className="manual-lead">髪の揺れ方を、思い描いた通りに。PhysBoneの一括調整・個別調整をサポートする、VRChat向けのUnityエディター拡張です。</p>
+
+<div className="version-line"><span className="version-pill">v0.94</span><span>マニュアル更新：2026年12月25日</span></div>
+
+
+## HairMotion Managerについて {#overview}
+
+<p>複数の髪型やケモ耳に設定された揺れコンポーネントを検出し、揺れ方・重力・貫通対策などをまとめて調整できます。髪を組み合わせた改変でも、ひとつずつInspectorを開く手間を減らし、異なる髪型の揺れ方を近づけられます。</p>
+
+
+## はじめての方へ {#start}
+
+<div className="flow-guide"><Link to="/hairmotion-manager/install/"><span>01</span><strong>導入</strong><small>ツールを開く</small></Link><Link to="/hairmotion-manager/register/"><span>02</span><strong>髪の登録</strong><small>対象だけ選ぶ</small></Link><Link to="/hairmotion-manager/motion/"><span>03</span><strong>揺れ調整</strong><small>設定を適用する</small></Link><Link to="/hairmotion-manager/collider/"><span>04</span><strong>貫通対策</strong><small>必要に応じて調整</small></Link></div><p>適用後はPlayモードで動きを確認し、終了してからシーンを保存しましょう。</p><p><Link to="/hairmotion-manager/quickstart/">初めての方向けクイックスタート</Link>では、登録から確認までを順番に説明しています。</p>
+
+
+## 4つのタブと主な機能 {#features}
+
+<div className="quick-grid"><Link className="action-card" to="/hairmotion-manager/register/"><strong>髪の登録</strong><small>アバターから自動検出、髪型ごとの登録、部位別の選択。</small></Link><Link className="action-card" to="/hairmotion-manager/motion/"><strong>揺れ調整</strong><small>14種類のプリセット・一括／個別適用・基準髪の揺れ方コピー。</small></Link><Link className="action-card" to="/hairmotion-manager/collider/"><strong>貫通対策</strong><small>作成前のコライダープレビュー・位置とサイズの調整・可動域・つかむ／固定。</small></Link><Link className="action-card" to="/hairmotion-manager/backup/"><strong>その他</strong><small>設定ファイルの保存・バックアップ復元・Root PhysBone分割（実験機能）。</small></Link></div>
+
+
+## 対応環境 {#environment}
+
+<div className="table-wrap"><table><tbody><tr><th>Unity</th><td>2022.3 系（従来版のテスト環境：2022.3.22f1）</td></tr><tr><th>VRChat</th><td>Avatars SDK / VRC PhysBone</td></tr><tr><th>対象</th><td>Hierarchy上の髪・ケモ耳など。Dynamic Boneは一部の揺れ設定のみ対応。</td></tr><tr><th>参照バージョン</th><td>v0.94（配布版のコード・同梱クイックガイド準拠）</td></tr><tr><th>ツールの表示言語</th><td>日本語・英語・韓国語（英語・韓国語は翻訳プレビュー。一部日本語表示）</td></tr></tbody></table></div>
+<div className="callout"><strong>ご使用前に</strong><p>編集対象はシーン上のコンポーネントです。大切な改変データを守るため、作業前にシーンやプロジェクトをバックアップしてください。髪型やSDKによって利用できる設定・動作は異なります。v0.94は同梱ガイド上で実機確認前の版とされています。ご自身の環境でも複製シーンで確認してください。</p></div>

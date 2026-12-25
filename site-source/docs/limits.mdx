@@ -1,0 +1,22 @@
+---
+id: limits
+title: "可動域・つかむ／固定"
+slug: /hairmotion-manager/limits/
+sidebar_label: "可動域・つかむ／固定"
+description: "貫通対策タブで、髪が曲がる範囲とVRChat内での操作許可を調整できます。"
+---
+
+import Link from '@docusaurus/Link';
+
+<p className="manual-lead">貫通対策タブで、髪が曲がる範囲とVRChat内での操作許可を調整できます。</p>
+
+## ③ 髪が動く範囲 {#limit}
+
+<ol className="step-list"><li><strong>対象アバターと髪PhysBoneを選択</strong>「髪の登録」のチェックと貫通対策タブの対象アバターを確認します。</li><li><strong>「③ 髪が動く範囲」を開く</strong>動く範囲の種類と必要な最大角度を指定します。</li><li><strong>「髪が動く範囲を変更する」</strong>対象数を確認して適用し、動きを確認してください。</li></ol>
+<div className="table-wrap"><table><thead><tr><th>種類</th><th>動き</th></tr></thead><tbody><tr><td>制限なし（None）</td><td>可動域制限を使わない。</td></tr><tr><td>円すい状に制限（Angle）</td><td>最大角度を設定し、円すい状の範囲に制限。</td></tr><tr><td>一つの平面内で動く（Hinge）</td><td>平面内で動くように制限。</td></tr><tr><td>2つのローカル軸で制限（Polar）</td><td>X・Z方向の最大角度を別々に設定。</td></tr></tbody></table></div><p>角度は0～180度。軸はボーン固有の向きです。既存の向き・カーブは変更されないため、左右で挙動が異なる場合は個別に確認してください。</p>
+
+
+## ④ 髪をつかむ・固定する {#grab}
+
+<p>「④ 髪をつかむ・固定する」を開き、「髪をつかめるようにする」と「髪を好きな位置に固定する」をそれぞれ設定します。「自分に許可する」「ほかの人に許可する」のチェックで対象を指定し、「つかむ・固定の設定を適用する」を押します。</p><p>どちらの人も許可しない場合は、つかむ・固定とも無効になります。SDKの項目やRoot参照の状態によって適用できない髪があるため、完了件数も確認してください。</p>
+<div className="callout"><strong>対象範囲</strong><p>このタブでは対象アバターのチェック済み髪PhysBoneのみ変更します。ケモ耳やDynamic Boneは対象外です。揺れプリセットの適用とは別操作です。</p></div>

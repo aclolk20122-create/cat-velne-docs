@@ -1,0 +1,23 @@
+---
+id: split
+title: "Root PhysBone分割（実験機能）"
+slug: /hairmotion-manager/split/
+sidebar_label: "Root PhysBone分割"
+description: "その他タブにある、1つのRootから複数の髪の枝を制御する構成向けの実験機能です。"
+---
+
+import Link from '@docusaurus/Link';
+
+<p className="manual-lead">その他タブにある、1つのRootから複数の髪の枝を制御する構成向けの実験機能です。</p>
+
+<div className="callout warn"><strong>上級者向け・実験機能</strong><p>PhysBoneの構造と数が変わるため、揺れ方や負荷に影響します。必ず複製したシーンで試してください。元のPBをアニメーションやビルド時の処理で切り替える構成では使用しないでください。</p></div>
+
+
+## 分割する方法 {#split}
+
+<ol className="step-list"><li><strong>「その他」タブを開く</strong>「髪のRoot PhysBoneを分割（実験機能）」を展開します。</li><li><strong>分割元のPhysBoneを指定する</strong>シーン上の有効なVRC PhysBoneを選択します。</li><li><strong>分割内容を確認する</strong>追加する新規PBの数とボーンの一覧を確認します。</li><li><strong>「確認して髪のPBを分割する」</strong>内容を確認して分割すると、元のPBは無効化され、直下の髪の枝それぞれにPBが追加されます。</li></ol>
+
+
+## 分割できる条件 {#conditions}
+
+<ul><li>Multi Child TypeがIgnoreである対応SDK構成。</li><li>分割可能な髪の直下ボーンが2本以上ある。</li><li>Expression用Parameterが設定されておらず、髪以外の枝・Humanoidボーンなどが混在しない。</li><li>他のPhysBone・Dynamic Boneの範囲と重ならない。</li></ul><p>対応しない構成では理由が表示され、分割されません。分割後は髪の登録、負荷、揺れ方を確認してください。今回の構造の変更はUnityのUndo（Ctrl+Z）で戻せます。</p>
