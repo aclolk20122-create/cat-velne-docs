@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="cat-velneのUnity・VRChat向けツールの説明書。HairMotion Managerの導入・設定・トラブル対処。">
+<title>cat-velne | Documentation</title>
+<link rel="stylesheet" href="./style.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('cv-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
+</head>
+<body>
+<header class="topbar">
+ <div class="top-inner">
+  <button class="icon-button mobile-only" id="menu" aria-label="目次を開く" aria-expanded="false"><span class="hamburger"></span></button>
+  <a href="#/home" class="brand" aria-label="cat-velne ホーム"><span class="brand-mark">✦</span><span class="wordmark">cat-velne<span class="brand-sub">DOCUMENTATION</span></span></a>
+  <nav class="toplinks" aria-label="サイトメニュー"><a href="#/home">製品一覧</a><a class="top-current" href="#/intro">ドキュメント</a></nav>
+  <div class="top-actions">
+   <button class="search-trigger" id="search-open"><span class="glass" aria-hidden="true"></span><span>説明書を検索</span><kbd>Ctrl K</kbd></button>
+   <button class="icon-button" id="theme" aria-label="表示テーマ切替" title="表示テーマ切替">☾</button>
+   <a class="shop-link" href="https://cat-velne.booth.pm/" target="_blank" rel="noopener noreferrer">BOOTH <span>↗</span></a>
+  </div>
+ </div>
+</header>
+<div class="mobile-overlay" id="overlay" hidden></div>
+<div class="shell">
+ <aside class="sidebar" id="sidebar">
+  <div class="product-select"><div class="product-icon">✧</div><div><strong>HairMotion Manager</strong><small>Unity Editor Extension</small></div><span class="version">v0.94</span></div>
+  <nav id="side-nav" aria-label="説明書の目次"></nav>
+  <div class="side-foot"><a href="https://cat-velne.booth.pm/" target="_blank" rel="noopener noreferrer">cat-velne / BOOTH ↗</a><a href="https://x.com/xmnro" target="_blank" rel="noopener noreferrer">お問い合わせ・X ↗</a></div>
+ </aside>
+ <main class="main" id="main" tabindex="-1"></main>
+ <aside class="toc" id="toc" aria-label="このページの目次"></aside>
+</div>
+<dialog id="search-dialog" aria-label="説明書を検索">
+ <div class="dialog-head"><span class="glass"></span><input id="search-input" type="search" placeholder="例：ふわふわ、重力、コライダー" aria-label="検索キーワード"><button class="close" id="search-close" aria-label="検索を閉じる">Esc</button></div>
+ <div id="search-results" aria-live="polite"></div>
+ <div class="dialog-foot">ページ名、設定項目、説明文を検索できます。</div>
+</dialog>
+<script src="./docs.js"></script><script src="./app.js"></script>
+</body></html>
